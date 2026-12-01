@@ -27,6 +27,7 @@
 </header>
 <div class="marquee"><div><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL + pgvector · <img src="../assets/icons/anthropic.svg" alt="">Claude (Bedrock) · <img src="../assets/icons/huggingface.svg" alt="">multilingual-e5 · PPMI-SVD · Langfuse · <img src="../assets/icons/react.svg" alt="">React · DCAT 3.0 · <img src="../assets/icons/pytest.svg" alt="">pytest · &nbsp;</div><div aria-hidden="true"><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL + pgvector · <img src="../assets/icons/anthropic.svg" alt="">Claude (Bedrock) · <img src="../assets/icons/huggingface.svg" alt="">multilingual-e5 · PPMI-SVD · Langfuse · <img src="../assets/icons/react.svg" alt="">React · DCAT 3.0 · <img src="../assets/icons/pytest.svg" alt="">pytest · &nbsp;</div></div>
 
+<nav class="toc" aria-label="목차"><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#troubleshooting"><i>!</i>트러블 슈팅</a><a href="#result"><i>R</i>결과</a><a href="#why"><i>W</i>기술 선정</a><a href="#retro"><i>+</i>회고</a></nav>
 <main>
   <section class="impact">
     <div><b>0.87</b><span>유사 속성 탐지 F1 — 공인시험 · 목표 0.85</span></div>
@@ -35,11 +36,14 @@
     <div><b>1</b><span>특허 출원 — 제1발명자</span></div>
   </section>
 
+  <section class="band" id="bg">
   <h2><span class="no">S</span>배경 — 함께 쓸 외부 데이터 찾기는 전부 수작업</h2>
   <p>공공데이터포털 7,000건, 국가통계포털 통계표 수백 건 — "내 데이터와 결합·비교해 쓸 외부 데이터"는 검색어로 뒤지고
   컬럼을 눈으로 대조하는 수작업이었습니다. 이 서비스는 <strong>제목·설명·컬럼·샘플만으로 관계를 판정하고 근거와 함께
   저장해 유형별로 검색</strong>되게 합니다. 컨소시엄 안에서 관계 생성 모듈의 판정 파이프라인과 백엔드를 전담했습니다.</p>
+  </section>
 
+  <section class="band alt" id="role">
   <h2><span class="no">T</span>역할</h2>
   <div class="facts">
     <div><b>담당</b><span>관계 생성 백엔드 · 판정 파이프라인 · 성능지표 공인시험 설계·수행 · 관계 유형 정의·표준 대응 · 컨소시엄 연동 설계</span></div>
@@ -47,7 +51,9 @@
     <div><b>특허</b><span>출원 10-2026-0068848 (제1발명자, 2026.04)</span></div>
     <div><b>데모</b><span><a href="https://syoooooung.github.io/3rd-party-active-metadata-demo/" style="color:var(--ink)">active-metadata-demo</a></span></div>
   </div>
+  </section>
 
+  <section class="band light" id="design">
   <h2><span class="no">A</span>설계와 구현</h2>
   <figure class="figure" style="background:#fff"><a href="../assets/img/relation-arch.png" target="_blank" rel="noopener"><img src="../assets/img/relation-arch.png" alt="시스템 구성 — 외부 데이터 원천 → 데이터 수집 파이프라인 → 메타데이터 수집 모듈 → 통합 카탈로그 모듈 → 데이터 관계 생성 모듈 → 상호 연관성 분석 모듈, 관리·포털 화면과 외부 통합 플랫폼은 REST로, LLM 게이트웨이는 관계 판정에 연결. 저장소: 객체 저장소, 카탈로그 DB, 데이터셋 관계 DB(관계형 + 벡터 색인), 키-값 그래프" loading="lazy"></a><figcaption class="figcap" style="color:#666">System — 수집 → 메타데이터 → 통합 카탈로그 → 데이터 관계 생성(진한 카드) → 탐색 · 관계 생성 모듈 · 관계 DB · 판정 · 탐색 API 담당</figcaption></figure>
 
@@ -115,8 +121,10 @@
     <li>성능지표 3항목 <strong>시험 설계·시료·수행 전담, 전부 통과</strong> — F1 0.8698(목표 0.85) · Hits@10 58.3%(목표 50%) · 연계 유형 5종</li>
     <li>컬럼명이 같아 만점인 쌍은 참고치로 내리고 <strong>공개 벤치마크(Valentine) 실세계 쌍 편입</strong>, 난수 고정으로 반복 실행 일치</li>
   </ul>
+  </section>
 
-  <h2 id="troubleshooting"><span class="no">!</span>트러블 슈팅</h2>
+  <section class="band light alt" id="troubleshooting">
+  <h2><span class="no">!</span>트러블 슈팅</h2>
 
   <section class="ts" id="ts-01">
     <header><span class="no2">01</span><h3>관계 판정 정밀도 33% — 판정 기준을 "활용 시나리오"에서 "데이터 안의 근거"로 교체</h3><span class="tag">정확도</span></header>
@@ -228,7 +236,9 @@
       </figure>
     </div>
   </section>
+  </section>
 
+  <section class="band" id="result">
   <h2><span class="no">R</span>결과</h2>
   <ul class="plain">
     <li><strong>관계 생성 백엔드 · 판정 파이프라인 운영</strong> — 원장 7,471건 전 건 분류·임베딩, 후보 선별 → 판정 → 근거 대조 → 확정/대기 → 탐색·환류</li>
@@ -236,7 +246,9 @@
     <li><strong>관계 유형 정의서 · 연동 설계서(ERD · 인터페이스 정의서) · 3차년도 기술문서</strong>, DCAT 포럼 표준 초안 검토 회신</li>
     <li><strong>특허 출원 (제1발명자)</strong> — 「액티브 메타데이터와 그래프 데이터베이스를 활용한 신규 데이터의 잠재적 연관성 자동 탐색 및 관계 확장을 위한 장치」 (10-2026-0068848) · 공개 SW 등록 신청 2건</li>
   </ul>
+  </section>
 
+  <section class="band alt" id="why">
   <h2><span class="no">W</span>기술 선정 이유</h2>
   <div class="why">
     <div><b>PostgreSQL + pgvector</b><span>그래프 DB(Neptune)에서 전환 — 관계·벡터 색인·판정 이력을 한 DB에, 컨소시엄 운영 DB에는 DDL만 전달</span></div>
@@ -245,7 +257,9 @@
     <div><b>Claude + Langfuse</b><span>유형·근거·확신도를 구조화 출력으로, 프롬프트 버전·트레이스 관리 — 트레이스가 곧 평가 데이터</span></div>
     <div><b>문맥 밴딧</b><span>정밀도 목표 아래 자동 확정을 늘리는 결정 구조. 피드백 수십~수백 건 규모에서 사전분포로 운영 규칙을 바로 심음</span></div>
   </div>
+  </section>
 
+  <section class="band" id="retro">
   <h2><span class="no">+</span>회고 — 다시 한다면</h2>
   <ul class="plain">
     <li>적재 직후 전체 생성을 돌려 <strong>커버리지와 판정 비용</strong>을 먼저 봤을 것</li>
@@ -257,6 +271,7 @@
     <a href="https://syoooooung.github.io/3rd-party-active-metadata-demo/">Live Demo ↗</a>
   </div>
   <p style="font:11px/1.6 ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.06em">* 실제 시스템 코드는 과제 절차에 따라 공개SW로 공개되며, 위 데모는 UI/기능 재현입니다. 화면 캡처는 공개 데이터 기준입니다.</p>
+  </section>
 </main>
 <footer>
   <span>© 2026 Seyoung Hwang · <a href="mailto:tpdudabc@naver.com">tpdudabc@naver.com</a></span>

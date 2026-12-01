@@ -28,6 +28,7 @@
 </header>
 <div class="marquee"><div><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL · SQLModel · LiteLLM · <img src="../assets/icons/vllm.svg" alt="">vLLM · <img src="../assets/icons/docker.svg" alt="">Docker · <img src="../assets/icons/gitlab.svg" alt="">GitLab CI · <img src="../assets/icons/pytest.svg" alt="">pytest · ISO 14040 · 14044 · 14067 · &nbsp;</div><div aria-hidden="true"><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL · SQLModel · LiteLLM · <img src="../assets/icons/vllm.svg" alt="">vLLM · <img src="../assets/icons/docker.svg" alt="">Docker · <img src="../assets/icons/gitlab.svg" alt="">GitLab CI · <img src="../assets/icons/pytest.svg" alt="">pytest · ISO 14040 · 14044 · 14067 · &nbsp;</div></div>
 
+<nav class="toc" aria-label="목차"><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#troubleshooting"><i>!</i>트러블 슈팅</a><a href="#result"><i>R</i>결과</a><a href="#why"><i>W</i>기술 선정</a><a href="#retro"><i>+</i>회고</a></nav>
 <main>
   <section class="impact">
     <div><b>−69%</b><span>보고서 생성 응답 — 437초 → 134초</span></div>
@@ -36,6 +37,7 @@
     <div><b>1</b><span>특허 출원 — 제1발명자</span></div>
   </section>
 
+  <section class="band" id="bg">
   <h2><span class="no">S</span>배경 — 전문가의 수작업에 갇힌 LCA</h2>
   <p>EU CBAM(탄소국경조정제도) 등 글로벌 탄소규제가 본격화되면서, 제조기업은 제품 단위의 탄소발자국을
   실측 데이터로 산정·보고·검증(MRV)해야 하는 상황이 됐습니다. 그런데 제품 하나의 탄소발자국을 산정하려면 수십~수백 페이지의 LCA 보고서를 읽고, 배출 기여가 큰 공정을 찾고,
@@ -43,7 +45,9 @@
   소수 전문가의 수작업이라 <strong>느리고, 비싸고, 사람마다 결과가 다릅니다.</strong> 이 전문가의 분석·검토
   과정을 <strong>AI 에이전트로 자동화</strong>하는 것 — 보고서를 읽고, 핫스팟을 찾고, 시나리오를 검증하고,
   표준 준수까지 검토하는 — 이 과제의 목표입니다.</p>
+  </section>
 
+  <section class="band alt" id="role">
   <h2><span class="no">T</span>역할 — 백엔드와 AI 파이프라인 전담</h2>
   <div class="facts">
     <div><b>담당</b><span>백엔드 · AI 파이프라인 설계/구현</span></div>
@@ -56,7 +60,9 @@
     <li><strong>LCA 시뮬레이터를 개발하는 연구기관</strong>과 실연동 — 시나리오 검증에 필요한 계산 API의 입출력·평가법 기준을 함께 정의하고 E2E로 검증</li>
     <li><strong>실증을 주관하는 제조기업</strong>과 사용자 요구 협의 — 현장의 LCA 실무 니즈를 기능 요구사항으로 옮기는 논의에 지속 참여</li>
   </ul>
+  </section>
 
+  <section class="band light" id="design">
   <h2><span class="no">A</span>설계와 구현</h2>
   <figure class="figure" style="background:#fff"><img src="../assets/img/carbon-arch.png" alt="탄소발자국 AI 플랫폼 시스템 아키텍처 — Agent 중심 백엔드, GitOps 배포, 자사 LLM 서빙" loading="lazy"><figcaption class="figcap" style="color:#666">System Architecture — GitOps 배포 · Agent 중심 백엔드(MCP 도구) · 자사 LLM 서빙</figcaption></figure>
 
@@ -134,7 +140,9 @@
     <li><strong>LiteLLM 프록시(OpenAI 호환)로 LLM 벤더를 추상화</strong> — 클라우드 API와 온프레미스 모델을 코드 변경 없이 전환</li>
     <li>보안 요건이 있는 고객 환경을 위해 <strong>온프레미스 GPU 서버에 vLLM으로 오픈소스 모델을 서빙</strong>하고, 전체 API를 실제 LCA 보고서로 회귀 검증</li>
   </ul>
+  </section>
 
+  <section class="band light alt" id="troubleshooting">
   <h2><span class="no">!</span>트러블 슈팅</h2>
 
   <section class="ts">
@@ -194,7 +202,9 @@
       </div>
     </div>
   </section>
+  </section>
 
+  <section class="band" id="result">
   <h2><span class="no">R</span>결과</h2>
   <ul class="plain">
     <li><strong>특허 출원</strong> — 「탄소감축 시나리오 간 상호작용 자동 판정 및 표준 동등성 검증을 이용한 전과정평가 보고서 자동 저작을 위한 장치」 (10-2026-0139153, 제1발명자)</li>
@@ -203,7 +213,9 @@
     <li>에이전트 효율을 동일 실보고서·동일 질문 기준 전/후 실측으로 개선: 보고서 문서 생성을 목차 분할 병렬 sub-agent로 재설계해 <strong>응답 시간 69% 단축</strong>(437초→134초), 시나리오 반영 시 영향받는 섹션만 갱신하는 전파 구조로 전체 재생성 대비 <strong>입력 토큰 96% 절감</strong>(21,300→952)·응답 74% 단축</li>
     <li>멀티턴 대화의 지난 턴 도구 결과를 상한 압축하고 보고서를 키워드 매칭 부분 조회로 바꿔 에이전트 루프 <strong>입력 토큰 48% 절감</strong>. 라운드당 고정비를 프로브로 분해해 "목차 왕복 추가"안이 오히려 토큰을 12% 늘리는 것을 실측으로 기각하고 재설계한 결과</li>
   </ul>
+  </section>
 
+  <section class="band alt" id="why">
   <h2><span class="no">W</span>기술 선정 이유</h2>
   <div class="why">
     <div><b>FastAPI + SQLModel</b><span>비동기 LLM 호출과 타입 안전한 스키마를 한 번에 — Pydantic 모델을 API 계약과 DB 모델에 공유</span></div>
@@ -211,7 +223,9 @@
     <div><b>vLLM</b><span>온프레미스 GPU에서 오픈소스 모델을 OpenAI 호환 API로 서빙 — LiteLLM 뒤에 그대로 꽂히는 조합</span></div>
     <div><b>pytest + GitLab CI</b><span>LLM 파이프라인 회귀를 실보고서 기반 E2E 테스트로 잡는 안전망</span></div>
   </div>
+  </section>
 
+  <section class="band" id="retro">
   <h2><span class="no">+</span>회고 — 다시 한다면</h2>
   <ul class="plain">
     <li>PDF 파싱 실패 케이스를 그때그때 고치는 대신, <strong>실패 사례를 평가셋으로 축적해 파서 개선을 정량화</strong>했을 것</li>
@@ -221,6 +235,7 @@
     <a href="https://syoooooung.github.io/lca-copilot-demo/">Live Demo ↗</a>
   </div>
   <p style="font:11px/1.6 ui-monospace,Menlo,monospace;color:var(--dim);letter-spacing:.06em">* 실제 서비스 코드는 국가 R&D 과제 특성상 비공개입니다. 데모는 UI/기능 재현입니다.</p>
+  </section>
 </main>
 <footer>
   <span>© 2026 Seyoung Hwang · <a href="mailto:tpdudabc@naver.com">tpdudabc@naver.com</a></span>
