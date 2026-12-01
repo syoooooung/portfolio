@@ -38,5 +38,22 @@ gl_FragColor=vec4(c,1.);}`));
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('main > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  document.querySelectorAll('main > :not(.band), .band > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
+  // 뷰어 목차: 목차 바로 아래 선을 지난 마지막 띠가 현재 (페이지 끝이면 마지막 띠) + 읽기 진행 바
+  const toc = document.querySelector('.toc');
+  if (toc) {
+    const links = [...toc.querySelectorAll('a')], bands = [...document.querySelectorAll('.band[id]')];
+    const h = document.documentElement; let cur;
+    const spy = () => {
+      toc.style.setProperty('--p', (h.scrollTop / (h.scrollHeight - h.clientHeight)).toFixed(3));
+      const line = toc.offsetHeight + 8, atEnd = h.scrollTop + h.clientHeight >= h.scrollHeight - 2;
+      const b = atEnd ? bands[bands.length - 1] : bands.filter(b => b.getBoundingClientRect().top <= line).pop();
+      if (b === cur) return; cur = b;
+      links.forEach(a => a.toggleAttribute('aria-current', !!b && a.hash === '#' + b.id));
+      const a = b && links.find(a => a.hash === '#' + b.id);
+      if (a) toc.scrollTo({ left: a.offsetLeft - toc.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+    };
+    addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
+  }
+
 })();
