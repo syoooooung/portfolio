@@ -59,7 +59,29 @@ footer a{color:var(--ink);text-decoration:none}
 .band.light{--bg:#eceef2;--bg2:#dfe3e9;--ink:#1f2430;--dim:#5a6273;--line:rgba(31,36,48,.14);--accent:#3a78c2;--accent2:#2f5f9a}
 .band.light.alt{--bg:#e2e5eb;--bg2:#d5dae2}
 .band>h2:first-child,.band>.split:first-child{margin-top:0}
+/* ── 아키텍처 뷰어: 그림은 화면 높이에 맞추고, 설명은 오른쪽에 고정 ── */
+.arch{width:min(1400px,100vw - 48px);margin:0 0 26px calc(50% - min(700px,50vw - 24px));
+  display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.arch .figure{margin:0 0 48px}
+.arch .fighead{margin:0 0 16px}
+.arch .fighead i{display:block;font:var(--mono);font-style:normal;color:var(--accent);letter-spacing:.14em;margin-bottom:6px}
+.arch .fighead b{display:block;font-size:18px;color:var(--ink)}
+.arch .fighead span{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+.band>h2:has(+.arch){margin-left:calc(50% - min(700px,50vw - 24px))}
+.arch .figure img{display:block;margin:0 auto;width:auto;max-width:100%;max-height:calc(100vh - 130px)}
+.arch .figcap{text-align:center}
+/* 결정 메모: 상자 없이 여백 메모처럼 — 테두리·칸 배경 없음, 항목 사이 가는 선만 */
+.arch aside{position:sticky;top:64px;margin:0;grid-template-columns:1fr;max-height:calc(100vh - 80px);overflow:auto;
+  gap:0;background:none;border:0;padding-top:6px}
+.arch aside>div{background:none;padding:0 0 20px}
+.arch aside>div+div{padding-top:18px;border-top:1px solid var(--line)}
+.arch aside b{color:var(--accent);margin-bottom:8px}
+.arch aside span{font-size:13px;line-height:1.7}
+@media(max-width:1100px){.arch{grid-template-columns:1fr}
+  .arch aside{position:static;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:28px}
+  .arch aside>div+div{border-top:0;padding-top:0}}
 .band.light .figure,.band.light .shot{background:#fff}
+.band .arch .figure{border:0;padding:0;background:transparent}
 /* ── 뷰어: 상단 고정 목차 + 읽기 진행 바 ── */
 .toc{position:sticky;top:0;z-index:4;display:flex;padding:0 clamp(12px,3vw,48px);background:rgba(44,48,56,.86);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
