@@ -35,6 +35,8 @@ p strong,li strong{color:var(--ink);font-weight:600}
 ul.plain{list-style:none}
 ul.plain li{padding:10px 0 10px 22px;border-bottom:1px solid var(--line);color:var(--dim);position:relative;word-break:keep-all}
 ul.plain li::before{content:"—";position:absolute;left:0;color:var(--accent)}
+ul.plain.num{counter-reset:n}
+ul.plain.num li::before{counter-increment:n;content:counter(n) ".";font-weight:700}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);
   border:1px solid var(--line);margin:34px 0 8px}
 .facts>div{background:var(--bg);padding:16px 18px}
