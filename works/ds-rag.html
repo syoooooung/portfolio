@@ -5,11 +5,11 @@
 <title>DS-RAG — 황세영</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="DS-RAG — 황세영">
-<meta property="og:description" content="상용 멀티문서 QA를 위한 RAG 프레임워크. 의미 보존 질문 분해(EPQD)와 커스텀 데이터셋·실험을 담당, SCIE 논문 공동 1저자. F1 0.596→0.877, 입력 청크 절반.">
+<meta property="og:description" content="여러 문서를 함께 찾아야 답할 수 있는 질문을 위한 RAG 프레임워크. 질문 분해 모듈과 평가 데이터셋·성능 실험을 담당, SCIE 논문 공동 1저자. F1 0.596→0.877, 입력 청크 절반.">
 <meta property="og:url" content="https://syoooooung.github.io/portfolio/works/ds-rag.html">
 <meta property="og:image" content="https://syoooooung.github.io/portfolio/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="상용 멀티문서 QA를 위한 RAG 프레임워크. 의미 보존 질문 분해(EPQD)와 커스텀 데이터셋·실험을 담당, SCIE 논문 공동 1저자.">
+<meta name="description" content="여러 문서를 함께 찾아야 답할 수 있는 질문을 위한 RAG 프레임워크. 질문 분해 모듈과 평가 데이터셋·성능 실험을 담당, SCIE 논문 공동 1저자.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
 <link rel="stylesheet" href="../assets/style.css">
@@ -20,37 +20,35 @@
   <div class="hero-inner">
     <p class="kicker">산학협력 캡스톤 (3인팀) · 2024.02 — 2025.01 · Electronics (SCIE) 공동 1저자</p>
     <h1 class="display">DS-RAG</h1>
-    <p class="sub">상용 멀티문서 QA는 검색 성능·API 비용·운영 오버헤드를 동시에 요구합니다.
-    질문을 훼손하지 않는 분해(EPQD)와 동적 컨텍스트 선택(DICS)으로 셋을 함께 잡은 RAG 프레임워크 —
-    설계부터 데이터셋, 실험, 논문 출판까지.</p>
+    <p class="sub">여러 문서를 함께 찾아봐야 답할 수 있는 질문에, 필요한 문서만 골라 정확하게 답하는 RAG 프레임워크.
+    질문 분해 모듈 설계부터 평가 데이터셋 구축, 성능 실험, 논문 게재까지 수행.</p>
     <a class="hero-cta" href="https://syoooooung.github.io/ds-rag-demo/">▶ Live Demo ↗</a>
   </div>
 </header>
-<div class="marquee"><div><img src="../assets/icons/python.svg" alt="">Python · GPT-4o · <img src="../assets/icons/langchain.svg" alt="">LangChain · FAISS · HotpotQA · Custom Multi-Doc QA Dataset · Electronics (MDPI · SCIE) · &nbsp;</div><div aria-hidden="true"><img src="../assets/icons/python.svg" alt="">Python · GPT-4o · <img src="../assets/icons/langchain.svg" alt="">LangChain · FAISS · HotpotQA · Custom Multi-Doc QA Dataset · Electronics (MDPI · SCIE) · &nbsp;</div></div>
+<div class="marquee"><div><img src="../assets/icons/python.svg" alt="">Python · GPT-4o · <img src="../assets/icons/langchain.svg" alt="">LangChain · FAISS · PyTorch (GAT · Contrastive Learning) · BGE-Reranker · HotpotQA · Custom Multi-Doc QA Dataset · Electronics (MDPI · SCIE) · &nbsp;</div><div aria-hidden="true"><img src="../assets/icons/python.svg" alt="">Python · GPT-4o · <img src="../assets/icons/langchain.svg" alt="">LangChain · FAISS · PyTorch (GAT · Contrastive Learning) · BGE-Reranker · HotpotQA · Custom Multi-Doc QA Dataset · Electronics (MDPI · SCIE) · &nbsp;</div></div>
 
-<nav class="toc" aria-label="목차"><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#result"><i>R</i>결과</a><a href="#why"><i>W</i>설계 선택</a><a href="#retro"><i>+</i>회고</a></nav>
+<nav class="toc" aria-label="목차"><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#result"><i>R</i>결과</a><a href="#retro"><i>+</i>회고</a></nav>
 <main>
   <section class="impact">
-    <div><b>0.877</b><span>입력 컨텍스트 F1 — 리랭킹 0.596 대비</span></div>
-    <div><b>−57%</b><span>LLM 입력 청크 — 평균 8.0 → 3.5개</span></div>
-    <div><b>7.4%</b><span>엔티티 누락률 — 기존 QD 70.2%</span></div>
-    <div><b>1</b><span>SCIE 논문 — 공동 1저자 · 총장상</span></div>
+    <div><b>0.877</b><span>검색 정확도 F1 (기존 리랭킹 방식 0.596)</span></div>
+    <div><b>−57%</b><span>LLM에 넣는 문서 조각 수 (8.0 → 3.5개)</span></div>
+    <div><b>7.4%</b><span>질문 분해 시 핵심 정보 누락률 (기존 70.2%)</span></div>
+    <div><b>SCIE</b><span>논문 게재 · 공동 1저자 · 총장상</span></div>
   </section>
 
   <section class="band" id="bg">
-  <h2><span class="no">S</span>배경 — 상용 멀티문서 QA의 3중 제약</h2>
-  <p>사내 문서는 정보가 파편화돼 있어 대부분의 질문이 <strong>멀티문서 질문</strong>이 됩니다. 상용 서비스는
-  ① 누락 없는 검색, ② 낮은 LLM API 토큰 비용, ③ 낮은 운영 오버헤드를 <strong>동시에</strong> 요구합니다 —
-  청크를 많이 가져오면 ②가 무너지고, 문서를 그래프로 만들면 ③이 무너집니다. 표준 해법인 질문 분해(QD)도
-  <strong>LLM이 질문의 엔티티를 빠뜨리거나 없던 내용을 만들어</strong> 검색을 오히려 망가뜨립니다.</p>
+  <h2><span class="no">S</span>배경</h2>
+  <p>사내 문서 질의응답에서는 답이 <strong>여러 문서에 흩어져 있는 질문</strong>이 많습니다.
+  문서를 많이 가져오면 LLM 비용이 늘고, 적게 가져오면 필요한 정보가 빠집니다.
+  <strong>필요한 문서만 빠짐없이 골라</strong> LLM에 전달하는 것이 과제였습니다.</p>
   </section>
 
   <section class="band alt" id="role">
-  <h2><span class="no">T</span>역할 — 3인 공동 1저자, 논문에 명시된 기여</h2>
+  <h2><span class="no">T</span>역할</h2>
   <div class="facts">
-    <div><b>방법론</b><span>EPQD 모듈 설계 (지도교수와 공동)</span></div>
-    <div><b>데이터·실험</b><span>커스텀 데이터셋 구축 · 벤치마크 실험 수행</span></div>
-    <div><b>구현·집필</b><span>프레임워크 구현 · 논문 초고 집필</span></div>
+    <div><b>담당 모듈</b><span>질문 분해 모듈 설계 · 구현</span></div>
+    <div><b>데이터 · 실험</b><span>평가 데이터셋 구축 · 성능 비교 실험</span></div>
+    <div><b>구현 · 집필</b><span>프레임워크 구현 · 논문 초고 집필 (3인 공동 1저자)</span></div>
     <div><b>데모</b><span><a href="https://syoooooung.github.io/ds-rag-demo/" style="color:var(--ink)">ds-rag-demo</a></span></div>
   </div>
   </section>
@@ -59,123 +57,134 @@
   <h2><span class="no">A</span>설계와 구현</h2>
   <div class="split figwide">
     <div>
-    <p>EPQD가 질문을 나눠 <strong>검색 누락을 막고</strong>(①), 그때 늘어난 청크를 DICS가 <strong>걷어냅니다</strong>(②).
-    문서가 아니라 <strong>질문만 그래프로 다루므로</strong> 운영 부담도 늘지 않습니다(③).
-    LangChain 확장 · GPT-4o · FAISS.</p>
-    </div>
-    <figure class="figure" style="background:#fff">
-      <a href="../assets/img/dsrag-paper-fig1.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-paper-fig1.png" alt="논문 Figure 1 — DS-RAG 프레임워크 구조: EPQD module, LLM, Retriever, DICS module, Vector Database" loading="lazy"></a>
-      <figcaption class="figcap" style="color:#666">논문 Figure 1 — EPQD의 서브질문이 <b>검색기와 DICS 양쪽</b>으로 간다</figcaption>
-    </figure>
-  </div>
-
-  <h3><span class="no">01</span>기존 분해가 무엇을 망가뜨리는가</h3>
-  <ul class="plain">
-    <li><strong>과잉</strong> — 답에 필요 없는 서브질문까지 생성해 검색 범위와 청크 수만 늘림</li>
-    <li><strong>누락</strong> — "몇 개인지" 같은 핵심 조건이 사라져 근거 자체가 빠짐 (가장 치명적)</li>
-    <li><strong>변형</strong> — 원 질문에 없던 질문이 생성돼 엉뚱한 청크가 들어옴</li>
-    <li>이를 재는 지표가 없어 <strong>EAR(엔티티 추가율)·EOR(엔티티 누락율)을 직접 정의</strong> — 검색 결과가 아니라 분해 자체를 측정</li>
-  </ul>
-
-  <h3><span class="no">02</span>EPQD — 규칙이 구조를 잡고, LLM은 조각만 완성한다</h3>
-  <div class="flow">원 질문 → <em>접속사·쉼표로 분절</em> (따옴표 예외) → <em>조각 + 원 질문 전체를 함께 프롬프트</em> → 조각당 서브질문 1개</div>
-  <ul class="plain">
-    <li>멀티문서 질문은 비교 대상이 접속사·쉼표로 나뉘므로, <strong>결정적 규칙으로 먼저 자르고</strong> LLM에는 조각을 완성시키는 일만 맡김</li>
-    <li>프롬프트 원칙 3개가 실패 유형을 각각 봉쇄 — <strong>원 질문 동반</strong>(변형·누락), <strong>원문 용어 보존</strong>(누락), <strong>서브질문 수 = 조각 수</strong>(과잉)</li>
-  </ul>
-  <div class="facts">
-    <div><b>EOR · 복잡 질문 500문항</b><span>LangChain 70.2% → <strong>EPQD 7.4%</strong></span></div>
-    <div><b>EAR · 복잡 질문 500문항</b><span>47.3% → <strong>14.4%</strong></span></div>
-  </div>
-
-  <div class="split figwide rev">
-    <div>
-    <h3><span class="no">03</span>DICS(팀 설계) — 질문을 가르는 &quot;공통 원소&quot;</h3>
-    <p>"Taylor Swift와, Wapakoneta에서 자란 Neil Armstrong 중 누가 먼저 태어났나?"에 필요한 정보는
-    두 사람의 <strong>출생일</strong>이고, 둘의 공통 원소가 "출생일"입니다. 이 원소를 질문 그래프에서
-    <strong>코어 노드</strong>(진입 차수가 몰리는 노드)로 찾아, 그 노드를 지나는 경로를 <strong>선택 기준</strong>으로 삼습니다.
-    <strong>기준 수 = 입력 청크 수</strong>이므로 top-K 고정이 사라집니다.</p>
+    <h3><span class="no">01</span>RAG 파이프라인 설계 · 구현</h3>
     <ul class="plain">
-      <li>원 질문 대신 <strong>EPQD의 서브질문으로 그래프를 만듦</strong> — 짧은 문장일수록 그래프 생성 오류가 적어서</li>
-      <li>관계는 <strong>타입 없이 방향만 사용</strong> — LLM이 없던 관계를 만들어 그래프를 부풀리는 위험을 설계로 제거</li>
+      <li>질문 분해 → 문서 검색 → 컨텍스트 선택 → 답변 생성으로 이어지는 <strong>RAG 파이프라인 구현</strong></li>
+      <li>LangChain 기반 검색 모듈 확장, FAISS 벡터 검색, GPT-4o 기반 답변 생성</li>
     </ul>
     </div>
     <figure class="figure" style="background:#fff">
-      <a href="../assets/img/dsrag-paper-fig2.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-paper-fig2.png" alt="논문 Figure 2 — 선택 기준 도출 4단계: 엔티티 식별, 서브질문 그래프 생성, 질문 그래프 생성, 코어 노드 기반 선택 기준 추출" loading="lazy"></a>
-      <figcaption class="figcap" style="color:#666">논문 Figure 2 — 서브질문 → 트리플 → 질문 그래프. <b>earliest birth date</b>가 코어 노드가 되고 기준 2개로 갈라진다</figcaption>
+      <a href="../assets/img/dsrag-paper-fig1.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-paper-fig1.png" alt="논문 Figure 1: DS-RAG 프레임워크 구조. EPQD module, LLM, Retriever, DICS module, Vector Database" loading="lazy"></a>
+      <figcaption class="figcap" style="color:#666">논문 Figure 1: DS-RAG 프레임워크 구조</figcaption>
+    </figure>
+  </div>
+
+  <h3><span class="no">02</span>질문 분해(Query Decomposition) 모듈 설계 · 구현</h3>
+  <div class="split figwide">
+    <div>
+    <p><strong>발견한 문제.</strong> 여러 문서가 필요한 질문은 하위 질문으로 나눠 각각 검색하는 것이 일반적입니다.
+    널리 쓰이는 LangChain의 질문 분해를 HotpotQA 질문에 적용해 사례를 분석했고, 세 가지 실패 유형을 확인했습니다.</p>
+    <ul class="plain">
+      <li><strong>불필요한 질문 생성</strong>: 답에 필요 없는 질문까지 만들어 검색 범위와 비용만 증가</li>
+      <li><strong>핵심 정보 누락</strong>: "몇 번인지" 같은 조건이 사라져 필요한 문서를 찾지 못함 (가장 치명적)</li>
+      <li><strong>질문 변형</strong>: 원 질문에 없던 주제가 생겨 엉뚱한 문서가 섞임</li>
+    </ul>
+    </div>
+    <figure class="figure" style="background:#fff">
+      <a href="../assets/img/dsrag-qd-problem.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-qd-problem.png" alt="기존 질문 분해의 한계: 불필요한 질문 생성, 핵심 정보 누락, 질문 변형. 질문이 길고 복잡할수록 더 자주 발생" loading="lazy"></a>
     </figure>
   </div>
 
   <div class="split figwide">
     <div>
-    <h3><span class="no">04</span>GS 모델(팀 설계) — 기준은 그래프로, 청크는 텍스트로</h3>
-    <p>기준을 텍스트로 되돌리면 정보가 손실되므로 <strong>그래프째 임베딩(GAT)</strong>하고, 청크는 텍스트 임베딩 +
-    투영 레이어로 정렬해 <strong>코사인 유사도로 기준마다 청크 하나</strong>를 고릅니다.</p>
+    <p><strong>설계.</strong> 질문에 담긴 정보를 하위 질문에 그대로 보존하는 것을 목표로 분해 방식을 다시 설계했습니다.</p>
     <ul class="plain">
-      <li>학습은 <strong>InfoNCE 대조학습</strong> — 기준에 대응하는 정답 청크를 positive로</li>
-      <li>청크는 그래프로 만들지 않음 → 파라미터 <strong>174.7M (BGE-Reranker 567.8M의 30%)</strong></li>
+      <li><strong>접속사 · 쉼표 기준 분리</strong>: 여러 문서가 필요한 질문은 비교 대상이 접속사나 쉼표로 나열된다는 점에 착안. 따옴표 안의 문구는 예외 처리</li>
+      <li><strong>원 질문 전체를 함께 입력</strong>: 조각만으로는 맥락과 의도가 사라져 누락과 변형이 생기기 때문</li>
+      <li><strong>원 질문의 용어 유지</strong>: 원 질문의 표현을 그대로 쓰고 문장으로 완결되도록 프롬프트 설계</li>
+      <li><strong>조각 하나에 하위 질문 하나</strong>: 불필요한 질문 생성 방지. Few-shot 예시로 예외 상황 보완</li>
     </ul>
     </div>
     <figure class="figure" style="background:#fff">
-      <a href="../assets/img/dsrag-paper-fig3.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-paper-fig3.png" alt="논문 Figure 3 — GS 모델 구조: 선택 기준은 그래프 인코더로, 검색된 청크는 투영 레이어로 임베딩해 코사인 유사도로 입력 컨텍스트를 구성" loading="lazy"></a>
-      <figcaption class="figcap" style="color:#666">논문 Figure 3 — 기준 n개만큼 청크를 고른다 (top-K 고정이 아니다)</figcaption>
+      <a href="../assets/img/dsrag-qd-design.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-qd-design.png" alt="개선한 분해 방식: 접속사·쉼표 기준 분리, 원 질문과 함께 입력, 원 질문의 용어 유지로 핵심 정보가 보존된 하위 질문 생성" loading="lazy"></a>
     </figure>
   </div>
 
-  <h3><span class="no">05</span>검증 조건을 데이터부터 만들었다</h3>
+  <div class="split figwide">
+    <div>
+    <p><strong>검증.</strong> 기존 평가는 검색 결과만 측정해 질문 분해 자체가 잘됐는지 알 수 없었습니다.
+    원 질문과 하위 질문의 핵심 단어(인물 · 대상 등)를 비교하는 <strong>지표 두 가지를 직접 정의</strong>해 LangChain과 비교했습니다.</p>
+    <ul class="plain">
+      <li><strong>누락률</strong>: 원 질문의 핵심 단어 중 하위 질문에서 사라진 비율</li>
+      <li><strong>추가율</strong>: 하위 질문의 핵심 단어 중 원 질문에 없던 비율</li>
+      <li>질문이 복잡해지면 기존 방식은 누락률이 70%를 넘었지만, 설계한 모듈은 7.4%로 낮아짐</li>
+    </ul>
+    </div>
+    <figure class="figure" style="background:#fff">
+      <a href="../assets/img/dsrag-qd-result.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-qd-result.png" alt="개선 결과: 단순 질문 누락률 23.7%에서 20.4%, 추가율 48.7%에서 20.3%. 복잡 질문 누락률 70.2%에서 7.4%, 추가율 47.3%에서 14.4%" loading="lazy"></a>
+    </figure>
+  </div>
+
+  <h3><span class="no">03</span>평가 데이터셋 구축 · 성능 실험</h3>
+  <p><strong>발견한 문제.</strong> 공개 데이터셋으로는 방식 간 차이를 측정할 수 없었습니다.</p>
   <ul class="plain">
-    <li>기존 셋(HotpotQA·Multi-hop RAG)은 정답 청크가 2개 이하이거나 <strong>다 없어도 답이 나와</strong> 프레임워크 차이가 지표에 드러나지 않음</li>
-    <li>그래서 <strong>정답 청크 2~4개가 모두 필요하고 정답이 문서에 명시되지 않은</strong> 멀티문서 QA <strong>4,000문항</strong>을 GPT-4o로 구축 (랭킹·비교형, <a href="https://github.com/Mulsanne2/DS-RAG" style="color:var(--ink)">공개</a>)</li>
-    <li>벤치마크 3종으로 반론을 차단 — <strong>분해 없음</strong> / <strong>분해만</strong> / <strong>고정 top-K 리랭킹</strong> vs DS-RAG</li>
+    <li><strong>HotpotQA</strong>: 질문이 짧고 단순하며 정답 문서 조각이 2개 이하. 일부만 넣어도 LLM이 정답을 맞힘</li>
+    <li><strong>Multi-hop RAG</strong>: 정답 문서를 모두 찾지 않아도 LLM이 답을 추론할 수 있어 측정이 모호함</li>
   </ul>
+  <p style="margin-top:28px"><strong>구축.</strong> 정답 문서를 모두 찾아야만 답할 수 있는 데이터셋을 직접 만들어 <a href="https://github.com/Mulsanne2/DS-RAG" style="color:var(--ink)">공개</a>했습니다.</p>
+  <ul class="plain">
+    <li>위키백과 인물 41명 기반, <strong>총 4,000문항</strong> (학습 3,000 · 평가 1,000), GPT-4o로 질문 생성</li>
+    <li>질문마다 인물 2~4명이 등장하고 인물마다 정답 문서 조각 1개가 필요. 순위를 묻는 질문과 비교하는 질문 두 유형</li>
+    <li>정답이 문서에 직접 적혀 있지 않아 찾은 문서를 종합해 추론해야 하고, 인물별 부가 조건을 2개 이상 넣어 질문 복잡도를 높임</li>
+  </ul>
+  <p style="margin-top:28px"><strong>실험.</strong> 각 구성 요소의 효과를 따로 확인할 수 있도록 비교 대상을 설계했습니다.</p>
+  <ul class="plain">
+    <li>질문 분해 없이 리랭킹 / 질문 분해 후 리랭킹 / DS-RAG(질문 분해 + 컨텍스트 선택) 비교</li>
+    <li>검색 정확도(Precision · Recall · F1), 답변 품질, LLM 입력 문서 조각 수 측정</li>
+  </ul>
+
+  <div class="split figwide rev">
+    <div>
+    <h3><span class="no">04</span>컨텍스트 선택 모델 연동 <small>팀 공동</small></h3>
+    <ul class="plain">
+      <li>검색된 문서 조각 중 <strong>답변에 필요한 것만 골라</strong> LLM에 전달하는 선택 모델 연동</li>
+      <li>질문을 그래프로 표현해 <strong>필요한 문서 수를 질문마다 다르게 결정</strong> (고정 개수 선택 방식 대체)</li>
+      <li>GAT 기반 그래프 임베딩, 대조학습(Contrastive Learning)으로 모델 학습</li>
+    </ul>
+    </div>
+    <figure class="figure" style="background:#fff">
+      <a href="../assets/img/dsrag-paper-fig2.png" target="_blank" rel="noopener"><img src="../assets/img/dsrag-paper-fig2.png" alt="논문 Figure 2: 질문을 그래프로 바꿔 필요한 문서 기준을 뽑는 4단계" loading="lazy"></a>
+      <figcaption class="figcap" style="color:#666">논문 Figure 2: 질문을 그래프로 바꿔 필요한 문서 기준을 뽑는 과정</figcaption>
+    </figure>
+  </div>
   </section>
 
   <section class="band" id="result">
   <h2><span class="no">R</span>결과</h2>
   <figure class="figure">
-  <svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" role="img" aria-label="입력 컨텍스트 F1 비교: 분해 없는 리랭킹 0.14, EPQD+리랭킹 0.596, DS-RAG 0.877">
-    <text x="16" y="28" fill="#f2f3f5" font-size="13">입력 컨텍스트 F1 — 커스텀 멀티문서 QA 1,000문항 (ranking·comparison 평균)</text>
+  <svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" role="img" aria-label="검색 정확도 F1 비교: 질문 분해 없음 0.144, 질문 분해 + 리랭킹 0.596, DS-RAG 0.877">
+    <text x="16" y="28" fill="#f2f3f5" font-size="13">검색 정확도 (F1) · 자체 평가 데이터셋 1,000문항</text>
     <g stroke="rgba(242,243,245,.12)"><line x1="190" y1="50" x2="190" y2="200"/><line x1="352" y1="50" x2="352" y2="200"/><line x1="514" y1="50" x2="514" y2="200"/><line x1="676" y1="50" x2="676" y2="200"/><line x1="838" y1="50" x2="838" y2="200"/></g>
     <g fill="#aab1bc" font-size="10"><text x="190" y="218" text-anchor="middle">0</text><text x="352" y="218" text-anchor="middle">0.25</text><text x="514" y="218" text-anchor="middle">0.5</text><text x="676" y="218" text-anchor="middle">0.75</text><text x="838" y="218" text-anchor="middle">1.0</text></g>
-    <text x="178" y="80" fill="#aab1bc" font-size="12" text-anchor="end">분해 없음 + 리랭킹</text>
+    <text x="178" y="80" fill="#aab1bc" font-size="12" text-anchor="end">질문 분해 없음</text>
     <rect x="190" y="66" width="93" height="20" rx="4" fill="#6e5f72"/>
     <text x="291" y="81" fill="#f2f3f5" font-size="12">0.144</text>
-    <text x="178" y="135" fill="#aab1bc" font-size="12" text-anchor="end">EPQD + 리랭킹</text>
+    <text x="178" y="135" fill="#aab1bc" font-size="12" text-anchor="end">질문 분해 + 리랭킹</text>
     <rect x="190" y="121" width="386" height="20" rx="4" fill="#aab1bc"/>
     <text x="584" y="136" fill="#f2f3f5" font-size="12">0.596</text>
-    <text x="178" y="190" fill="#f2f3f5" font-size="12" text-anchor="end">DS-RAG (EPQD+DICS)</text>
+    <text x="178" y="190" fill="#f2f3f5" font-size="12" text-anchor="end">DS-RAG</text>
     <rect x="190" y="176" width="568" height="20" rx="4" fill="#74aaf0"/>
     <text x="766" y="191" fill="#f2f3f5" font-size="12">0.877</text>
     <line x1="190" y1="50" x2="190" y2="200" stroke="rgba(242,243,245,.4)"/>
   </svg>
-  <figcaption class="figcap">분해가 없으면 검색이 무너지고(0.14), 고정 top-K 리랭킹은 절반을 버리며(0.596), 동적 선택이 둘을 잡는다(0.877)</figcaption>
   </figure>
   <div class="facts">
-    <div><b>랭킹형</b><span>F1 <strong>0.832</strong> · 청크 3.95개 <span style="color:var(--dim)">(리랭킹 0.569 · 8.58개)</span></span></div>
-    <div><b>비교형</b><span>F1 <strong>0.923</strong> · 청크 3.01개 <span style="color:var(--dim)">(리랭킹 0.623 · 7.46개)</span></span></div>
+    <div><b>순위 질문</b><span>F1 <strong>0.832</strong> · 문서 조각 3.95개 <span style="color:var(--dim)">(리랭킹 0.569 · 8.58개)</span></span></div>
+    <div><b>비교 질문</b><span>F1 <strong>0.923</strong> · 문서 조각 3.01개 <span style="color:var(--dim)">(리랭킹 0.623 · 7.46개)</span></span></div>
   </div>
   <ul class="plain">
-    <li>입력 컨텍스트 <strong>F1 0.877</strong>(평균) — Recall은 유지하면서 <strong>Precision을 2배 가까이</strong> 올린 결과. 같은 구간에서 <strong>입력 청크 8.0 → 3.5개(−57%)</strong></li>
-    <li>단, <strong>답변 품질(ANLS)은 리랭킹이 약간 높습니다</strong> — 논문은 ANLS가 Recall에 지배되기 때문으로 봤습니다. DS-RAG의 이득은 <strong>같은 품질대를 절반 비용으로</strong> 달성한 것</li>
-    <li><strong><a href="https://www.mdpi.com/2079-9292/14/4/659" style="color:var(--ink)">Electronics (MDPI, SCIE) 14(4):659, 2025</a> 공동 1저자</strong> — 기여 명시: EPQD 방법론·구현·데이터셋·실험·초고, 캡스톤 <strong>총장상</strong></li>
+    <li>검색 정확도 <strong>F1 0.596 → 0.877</strong></li>
+    <li>LLM에 넣는 문서 조각 <strong>8.0 → 3.5개 (−57%)</strong>, API 비용 절감</li>
+    <li>답변 품질은 리랭킹 방식과 비슷한 수준 (소폭 낮음)</li>
+    <li><strong><a href="https://www.mdpi.com/2079-9292/14/4/659" style="color:var(--ink)">Electronics (MDPI, SCIE) 14(4):659, 2025</a></strong> 게재, 캡스톤 졸업작품 전시회 <strong>총장상</strong></li>
   </ul>
   </section>
 
-  <section class="band alt" id="why">
-  <h2><span class="no">W</span>설계 선택의 이유</h2>
-  <div class="why">
-    <div><b>규칙 분할 + LLM 생성</b><span>분해를 LLM에 통째로 맡기면 질문이 변형됨 — 결정적 규칙(접속사·쉼표)이 구조를 잡고, LLM은 조각을 완성하는 역할로 좁힘</span></div>
-    <div><b>EAR·EOR 자체 지표</b><span>검색 F1로는 "분해가 무엇을 훼손했는지"를 못 잼 — 원 질문과 서브질문의 엔티티 집합을 직접 비교하는 지표를 정의</span></div>
-    <div><b>데이터셋 자체 구축</b><span>기존 셋은 정답 청크가 적고 유출이 있어 프레임워크의 차이가 지표에 안 드러남 — 검증이 성립하는 조건을 데이터부터 설계</span></div>
-    <div><b>GPT-4o 고정</b><span>분해 방식 간 비교에서 모델 변수를 제거해 재현성 확보</span></div>
-  </div>
-  </section>
-
   <section class="band" id="retro">
-  <h2><span class="no">+</span>회고 — 논문에 남긴 한계와 다음</h2>
+  <h2><span class="no">+</span>회고</h2>
   <ul class="plain">
-    <li>상용 API 의존이 남긴 비용·지연은 미해결 — <strong>도메인 파인튜닝한 sLLM으로 대체하는 방향</strong>을 후속 과제로 명시</li>
-    <li>데이터셋이 위키 기반이라 실사용 질문의 다양성을 다 담지 못함 — LLM 기반 생성 방식을 확장해 <strong>도메인 특화 QA 데이터셋 자동 생성</strong>으로 잇는 것이 다음 단계</li>
+    <li>LLM API 비용과 응답 지연은 남은 과제: <strong>소형 언어모델(sLLM) 파인튜닝</strong>으로 대체하는 방향을 후속 과제로 제시</li>
+    <li>평가 데이터셋이 위키백과 기반이라 실제 사용자 질문의 다양성을 다 담지 못함: <strong>특정 도메인 데이터</strong>로 확장 필요</li>
   </ul>
 
   <div class="links">
