@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>판례 구조화 요약</title><style>
+*{box-sizing:border-box;border-radius:0}
+body{margin:0;width:1240px;height:570px;position:relative;overflow:hidden;color:#14181d;word-break:keep-all;
+ background:linear-gradient(180deg,#fefefe,#f2f6f9);font-family:"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.35}
+h1{position:absolute;top:20px;left:0;width:100%;margin:0;text-align:center;font-size:30px;font-weight:800;letter-spacing:-.5px}
+.hd{position:absolute;top:82px;height:58px;color:#fff;font-size:23px;font-weight:800;display:flex;align-items:center;padding-left:22px;z-index:2;
+ clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.col0{position:absolute;top:140px;height:410px;background:#fff;border:2px solid;border-top:0;box-shadow:0 1px 4px rgba(40,60,80,.2)}
+.in{padding:20px 16px 0}
+b{font-weight:800;font-size:19px;display:block} small{font-size:14.5px;color:#3a424b;display:block;margin-top:1px}
+.tok{display:inline-block;font-size:17px;font-weight:800;color:#fff;padding:4px 12px;margin-top:10px}
+.card{display:flex;align-items:center;gap:12px;border:1.5px solid #c5d0d9;padding:12px 13px;background:#fff;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sec{border:1.5px solid #bcd3e6;background:#e7f1f9;padding:10px 11px;height:96px}
+.sec b{font-size:17px;margin-bottom:7px}
+.ln{height:7px;background:#aab8c6;margin-top:6px}
+.p{background:#3f7fd0}.d{background:#e08a2c}.c{background:#2b978c}
+.lg{display:flex;gap:16px;justify-content:center;align-items:center;font-size:14.5px;font-weight:700;color:#3a424b;margin-top:12px}
+.lg i{display:inline-block;width:22px;height:9px;margin-right:6px;vertical-align:middle}
+.str{position:absolute;left:14px;right:14px;bottom:14px;border:2px solid;background:#f6fafc;padding:13px 10px;text-align:center}
+.str p{margin:0;font-size:16.5px;font-weight:800;line-height:1.4}
+.ar{position:absolute;top:330px;width:0;height:0;border-top:13px solid transparent;border-bottom:13px solid transparent;border-left:15px solid #3b6a94}
+</style></head><body><h1>판례 구조화 요약</h1>
+
+<div class="hd" style="left:20px;width:274px;background:#244b70">1. 판례 원문</div>
+<div class="col0" style="left:20px;width:260px;border-color:#244b70"><div class="in" style="text-align:center">
+ <svg width="150" height="196" viewBox="0 0 150 196"><path d="M2 2h112l34 34v158H2z" fill="#fff" stroke="#5d7f9c" stroke-width="3"/><path d="M114 2v34h34" fill="#dfe8ef" stroke="#5d7f9c" stroke-width="3"/>
+ <g fill="#aab4c0"><rect x="16" y="20" width="84" height="6"/><rect x="16" y="33" width="84" height="6"/><rect x="16" y="46" width="118" height="6"/><rect x="16" y="59" width="118" height="6"/><rect x="16" y="72" width="96" height="6"/><rect x="16" y="85" width="118" height="6"/><rect x="16" y="98" width="118" height="6"/><rect x="16" y="111" width="74" height="6"/><rect x="16" y="124" width="118" height="6"/><rect x="16" y="137" width="118" height="6"/><rect x="16" y="150" width="104" height="6"/><rect x="16" y="163" width="118" height="6"/><rect x="16" y="176" width="60" height="6"/></g></svg>
+ <b style="margin-top:8px">장문의 서술형 판결문</b>
+ <span class="tok" style="background:#5f6a78">평균 5,000 토큰</span></div>
+ <div class="str" style="border-color:#244b70"><p>핵심 쟁점이 긴 서술에 묻히고<br>사건마다 표현이 다름</p></div></div>
+<div class="ar" style="left:286px"></div>
+
+<div class="hd" style="left:306px;width:594px;background:#377ea6">2. 6개 섹션으로 구조화 요약</div>
+<div class="col0" style="left:306px;width:580px;border-color:#377ea6"><div class="in">
+ <div class="grid">
+  <div class="sec"><b>사건 종류</b><div class="ln" style="width:55%"></div></div>
+  <div class="sec"><b>전체 요약</b><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+  <div class="sec"><b>판결 정보</b><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div></div>
+  <div class="sec"><b>사실관계</b><div class="ln p"></div><div class="ln d" style="width:85%"></div><div class="ln p" style="width:60%"></div></div>
+  <div class="sec"><b>쟁점</b><div class="ln"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:85%"></div></div>
+  <div class="sec"><b>판결 사유</b><div class="ln c"></div><div class="ln c" style="width:80%"></div><div class="ln c" style="width:65%"></div></div>
+ </div>
+ <div class="lg"><span><i class="p"></i>원고</span><span><i class="d"></i>피고</span><span><i class="c"></i>재판부</span><span style="color:#7b8794">주장 · 판단을 주체별로 표시</span></div>
+ <div style="text-align:center"><span class="tok" style="background:#377ea6">약 500 토큰</span></div></div>
+ <div class="str" style="border-color:#377ea6"><p>법률 실무자가 판례를 읽는 순서대로 재구성<br>같은 입력 한도에서 10배 많은 판례 활용</p></div></div>
+<div class="ar" style="left:892px"></div>
+
+<div class="hd" style="left:912px;width:308px;background:#2b978c">3. 활용</div>
+<div class="col0" style="left:912px;width:308px;border-color:#2b978c"><div class="in">
+ <div class="card"><svg width="42" height="42" viewBox="0 0 42 42"><circle cx="17" cy="17" r="12" fill="none" stroke="#2b978c" stroke-width="4"/><path d="M26 26l13 13" stroke="#2b978c" stroke-width="5"/></svg><div><b>유사 판례 검색</b><small>사실관계 · 쟁점 기준</small></div></div>
+ <div class="card"><svg width="42" height="42" viewBox="0 0 42 42"><rect x="3" y="3" width="36" height="36" fill="none" stroke="#2b978c" stroke-width="3"/><rect x="9" y="11" width="24" height="5" fill="#3f7fd0"/><rect x="9" y="19" width="18" height="5" fill="#e08a2c"/><rect x="9" y="27" width="22" height="5" fill="#2b978c"/></svg><div><b>판례 해석 화면</b><small>주체별 색 구분</small></div></div>
+ <div class="card"><svg width="42" height="42" viewBox="0 0 42 42"><path d="M3 5h36v24H19l-9 9v-9H3z" fill="none" stroke="#2b978c" stroke-width="3"/><rect x="10" y="12" width="22" height="4" fill="#2b978c"/><rect x="10" y="20" width="14" height="4" fill="#2b978c"/></svg><div><b>답변 · 문서 생성</b><small>여러 판례를 함께 참고</small></div></div></div>
+ <div class="str" style="border-color:#2b978c"><p>한 번 요약해<br>검색 · 열람 · 생성에 재사용</p></div></div>
+</body></html>
