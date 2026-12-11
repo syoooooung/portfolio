@@ -57,7 +57,7 @@
 
   <section class="band light" id="design">
   <h2><span class="no">A</span>설계와 구현</h2>
-  <figure class="figure" style="background:#fff"><img src="../assets/img/carbon-arch.png" alt="탄소발자국 AI 플랫폼 시스템 아키텍처 — Agent 중심 백엔드, GitOps 배포, 자사 LLM 서빙" loading="lazy"><figcaption class="figcap" style="color:#666">System Architecture — GitOps 배포 · Agent 중심 백엔드(MCP 도구) · 자사 LLM 서빙</figcaption></figure>
+  <figure class="figure" style="background:#fff"><img src="../assets/img/carbon-arch.png" alt="탄소발자국 AI 플랫폼 시스템 아키텍처 — Agent 중심 백엔드, GitOps 배포, 자사 LLM 서빙" loading="lazy"></figure>
 
   <h3><span class="no">01</span>LCA 개선 시나리오 AI</h3>
   <div class="split">
@@ -73,7 +73,6 @@
       <a href="../assets/img/carbon-scenario-flow.png" target="_blank" rel="noopener">
       <img src="../assets/img/carbon-scenario-flow.png" alt="LCA 개선 시나리오 도출 방식. 1 보고서 파싱: LCA 보고서 PDF의 본문, 표, 그림을 구조화. 2 핫스팟 추출: 공정별 탄소 배출 기여도에서 핫스팟을 찾고 합계를 보고서 총량과 대조. 3 감축 시나리오 생성: 산정 근거가 있는 시나리오만 감축 수치 제시. 4 시뮬레이션 검증: 외부 LCA 시뮬레이터로 적용 전과 후 배출량을 실제 계산" loading="lazy">
       </a>
-      <figcaption class="figcap">도출 방식: 보고서 파싱부터 시뮬레이션 검증까지</figcaption>
     </figure>
   </div>
   <div class="split rev">
@@ -90,7 +89,6 @@
       <a href="../assets/img/carbon-iso-review.png" target="_blank" rel="noopener">
       <img src="../assets/img/carbon-iso-review.png" alt="ISO 표준 준수 검토 방식. 1 요구사항 구조화: ISO 표준 3종을 사전 분석해 요구사항 체크리스트로 구조화. 2 적용 대상 선별: 보고서에 해당하는 요구사항만 적용. 3 근거 기반 판정: 충족, 불충족, 해당 없음을 원문 근거와 함께 판정. 4 보완 제안과 반영: 불충족 항목의 보완 방향을 제안하고 대화로 보고서 보완" loading="lazy">
       </a>
-      <figcaption class="figcap">검토 방식: 표준을 미리 구조화하고, 해당 요구사항만 골라 근거와 함께 판정</figcaption>
     </figure>
   </div>
   <h3><span class="no">03</span>LCA 보고서 자동 저작</h3>
@@ -108,7 +106,6 @@
     <a href="../assets/img/carbon-report-before-after.png" target="_blank" rel="noopener">
     <img src="../assets/img/carbon-report-before-after.png" alt="LCA 개선 보고서 생성 방식 Before / After. Before: LLM이 보고서 전체를 재작성해 원문 내용이 손실. After: 원문 파싱 및 보존, ISO 표준 준수 검토, 탄소 감축 개선안 반영, 챗봇 대화 및 편집, PDF 내보내기의 단계별 적층" loading="lazy">
     </a>
-    <figcaption class="figcap">생성 방식 Before / After: 전면 재작성에서 원문 보존 + 단계별 추가로</figcaption>
   </figure>
   </div>
   <div class="split figwide rev">
@@ -125,7 +122,6 @@
       <a href="../assets/img/carbon-agent-workflow.webp" target="_blank" rel="noopener">
       <img src="../assets/img/carbon-agent-workflow.webp" alt="대화형 분석 에이전트. 왼쪽: 복합 자연어 요청 하나에 핫스팟 분석, 감축 시나리오 생성, ISO 준수 검토, LCA 시뮬레이션, 보고서 편집 도구가 연쇄 호출되고 진행 상황이 실시간으로 표시되는 대화 화면. 오른쪽: 자연어 입력에서 의도 파악과 실행 계획 수립, 도구 실행 반복, 실시간 스트리밍 출력으로 이어지는 에이전트 워크플로" loading="lazy">
       </a>
-      <figcaption class="figcap">대화형 분석: 요청 하나로 도구를 연쇄 호출하는 에이전트 워크플로</figcaption>
     </figure>
   </div>
   <h3><span class="no">05</span>LLM 서빙 인프라</h3>
@@ -165,7 +161,6 @@
         <a href="../assets/img/carbon-agent-redesign.svg" target="_blank" rel="noopener">
         <img src="../assets/img/carbon-agent-redesign.svg" alt="보고서 에이전트 전/후 구조 — LLM 하나가 문서 전체를 1회 생성·전체 재생성 vs 절마다 담당 agent가 병렬 생성, 수정 시 3절 agent가 영향 판정 후 state를 전달해 5절·7절 agent만 수정, 실측 437초→134초·21,300→952 토큰" loading="lazy">
         </a>
-        <figcaption class="figcap">전/후 구조 — 절마다 담당 agent · 수정 후 영향 판정 → state 전달 → 해당 agent만 수정</figcaption>
       </figure>
     </div>
   </section>
@@ -193,7 +188,6 @@
       </div>
       <div class="tsfig">
         <img src="../assets/img/mtp-decoding.svg" alt="순차 디코딩·추측 디코딩·MTP 세 방식 비교와 실측 수치" loading="lazy">
-        <figcaption class="figcap">왜 MTP였나 — 세 방식의 트레이드오프와 실측 근거</figcaption>
       </div>
     </div>
   </section>
