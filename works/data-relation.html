@@ -27,15 +27,15 @@
 </header>
 <div class="marquee"><div><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL + pgvector · Apache Airflow · Neo4j · AWS Neptune (RDF · SPARQL) · <img src="../assets/icons/anthropic.svg" alt="">Claude (Bedrock) · <img src="../assets/icons/huggingface.svg" alt="">multilingual-e5 · PPMI-SVD · Langfuse · <img src="../assets/icons/docker.svg" alt="">Docker · <img src="../assets/icons/react.svg" alt="">React · DCAT 3.0 · <img src="../assets/icons/pytest.svg" alt="">pytest · &nbsp;</div><div aria-hidden="true"><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL + pgvector · Apache Airflow · Neo4j · AWS Neptune (RDF · SPARQL) · <img src="../assets/icons/anthropic.svg" alt="">Claude (Bedrock) · <img src="../assets/icons/huggingface.svg" alt="">multilingual-e5 · PPMI-SVD · Langfuse · <img src="../assets/icons/docker.svg" alt="">Docker · <img src="../assets/icons/react.svg" alt="">React · DCAT 3.0 · <img src="../assets/icons/pytest.svg" alt="">pytest · &nbsp;</div></div>
 
-<nav class="toc" aria-label="목차"><a href="#summary"><i>R</i>핵심 성과</a><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#troubleshooting"><i>!</i>트러블 슈팅</a><a href="#result"><i>V</i>검증 · 산출물</a></nav>
+<nav class="toc" aria-label="목차"><a href="#summary"><i>R</i>핵심 성과</a><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#troubleshooting"><i>!</i>트러블 슈팅</a><a href="#result"><i>V</i>결과</a></nav>
 <main>
 
   <section class="band" id="summary">
   <h2><span class="no">R</span>핵심 성과</h2>
   <div class="facts">
     <div><b>운영</b><span>데이터셋 7,548건 프로파일 · 임베딩<br>관계 7,615건 생성 (승인 5,186)</span></div>
-    <div><b>공인시험</b><span>3항목 통과 (ISO/IEC 25023)<br>F1 0.87 · Hits@10 58.3% · 연계 유형 5종</span></div>
-    <div><b>지식재산</b><span>특허 출원 (제1발명자)<br>공개 SW 등록 신청 2건</span></div>
+    <div><b>공인 검증</b><span>공인시험기관 SW 품질 검증 통과 (ISO/IEC 25023)<br>F1 0.87 · Hits@10 58.3% · 연계 유형 5종</span></div>
+    <div><b>지식재산</b><span>특허 출원 (제1발명자)<br>SW 저작권 등록 2건</span></div>
     <div><b>핵심 기여</b><span>수집 파이프라인 · 통합 카탈로그 구축<br>지식그래프 모델링 · LLM 기반 관계 생성</span></div>
   </div>
   </section>
@@ -84,7 +84,7 @@
       <li><strong>Neo4j(Property Graph) 기반 지식그래프 구축</strong>: Cypher 질의, GDS 그래프 임베딩(Node2Vec · HashGNN · GraphSAGE), GraphRAG · Text2Cypher 검색 구현</li>
       <li><strong>AWS Neptune(RDF)으로 마이그레이션</strong>: RDF 온톨로지 정의, SPARQL 질의 계층 개발, IAM 인증 · Bastion 경유 접속 구성, OpenSearch 연동</li>
       <li>표기가 다른 동일 개체를 하나로 묶는 <strong>값 정규화(sameAs)</strong> 설계 및 구현</li>
-      <li>지식그래프 구축 모듈 <strong>공개 SW 등록 신청</strong>, 그래프 DB 활용 기술 <strong>특허 출원</strong></li>
+      <li>지식그래프 구축 모듈 <strong>SW 저작권 등록</strong>, 그래프 DB 활용 기술 <strong>특허 출원</strong></li>
     </ul>
     </div>
     <figure class="figure" style="background:#fff;margin:0"><a href="../assets/img/kv-graph.svg" target="_blank" rel="noopener"><img src="../assets/img/kv-graph.svg" alt="지식그래프 모델. 국문 문서와 영문 문서의 Key(회사명, company)와 Value(삼성전자, Samsung Electronics)가 sameAs 관계로 하나의 정규화 값(삼성전자(주))에 연결됨" loading="lazy"></a><figcaption class="figcap" style="color:#666">지식그래프 모델: 표기와 언어가 달라도 정규화 값으로 연결</figcaption></figure>
@@ -212,7 +212,6 @@
           <li>이종 그래프(heterogeneous graph)를 지원하는 HashGNN으로 교체했으나, 노드 feature에 텍스트 의미가 반영되지 않는 한계 확인</li>
           <li>노드 feature를 입력으로 받는 <strong>inductive 모델 GraphSAGE로 최종 전환</strong>: 문서 · 속성 · 값 노드에 텍스트 임베딩을 feature로 사용</li>
           <li>신규 노드는 재학습 없이 임베딩 생성</li>
-          <li>공인시험 데이터 관계 생성 정확도 <strong>Hits@10 58.3%</strong> 달성 (목표 50%)</li>
         </ul>
       </div>
       <div>
@@ -257,13 +256,11 @@
   </section>
 
   <section class="band" id="result">
-  <h2><span class="no">V</span>검증 · 산출물</h2>
+  <h2><span class="no">V</span>결과</h2>
   <ul class="plain">
-    <li><strong>공인시험 3항목 통과</strong> (ISO/IEC 25023): 유사 속성 탐지 F1 0.87 · 데이터 관계 생성 정확도 Hits@10 58.3% · 연계 유형 5종</li>
-    <li><strong>운영</strong>: 데이터셋 7,548건에서 관계 7,615건 생성, 포털 · 관리 화면 · 기관 시스템이 같은 결과를 사용</li>
+    <li><strong>공인시험기관 SW 품질 검증 통과</strong> (ISO/IEC 25023): 유사 속성 탐지 F1 0.87 · 데이터 관계 생성 정확도 Hits@10 58.3% · 연계 데이터 유형 5종</li>
     <li><strong>특허 출원</strong> (제1발명자): 「액티브 메타데이터와 그래프 데이터베이스를 활용한 신규 데이터의 잠재적 연관성 자동 탐색 및 관계 확장을 위한 장치」 (10-2026-0068848)</li>
-    <li><strong>공개 SW 등록 신청 2건</strong> (Apache-2.0): 데이터셋 관계 생성 모듈 · Key-Value 그래프 구축 모듈(등록명)</li>
-    <li><strong>산출물</strong>: 관계 유형 정의서, 연동 설계서(ERD · 인터페이스 정의서), 기술문서, DCAT 응용 프로파일 표준 초안 검토 회신</li>
+    <li><strong>SW 저작권 등록 2건</strong>: 데이터셋 관계 생성 모듈 · 지식그래프 구축 모듈 (Apache-2.0 공개)</li>
   </ul>
 
   <div class="links">
