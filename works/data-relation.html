@@ -171,22 +171,20 @@
   <h2><span class="no">!</span>트러블 슈팅</h2>
 
   <section class="ts" id="ts-01">
-    <header><span class="no2">01</span><h3>Property Graph와 표준(RDF · DCAT) 사이의 모델 불일치 → RDF 기반 AWS Neptune으로 전환</h3><span class="tag">아키텍처</span></header>
+    <header><span class="no2">01</span><h3>데이터 표준 호환성 확보를 위한 그래프 DB 마이그레이션 (Neo4j → AWS Neptune)</h3><span class="tag">아키텍처</span></header>
     <div class="cols">
       <div>
-        <h4>문제</h4>
-        <p>지식그래프는 Neo4j(Property Graph)로 구축했지만, 과제의 메타데이터 표준은 RDF · DCAT이었습니다. 통합 카탈로그와 어휘는 RDF로 표현되는데 그래프만 모델이 달라
-        <strong>연계할 때마다 변환과 별도 식별자 체계가 필요</strong>했고, 자체 운영하는 Neo4j는 버전 호환과 데이터 영속성까지 직접 관리해야 했습니다.</p>
-        <h4>접근</h4>
-        <p>저장소를 고르는 기준을 세 가지로 정했습니다. <strong>표준 정합성</strong>(RDF · SPARQL 지원), <strong>운영 부담</strong>(관리형 서비스), <strong>기존 기능의 대체 가능성</strong>.
-        RDF를 기본 모델로 지원하는 관리형 그래프 DB인 AWS Neptune을 선택했고, 전환 범위를 줄이려고 저장소 접근을 Repository 계층으로 분리했습니다.</p>
-        <h4>과정</h4>
-        <p>Property Graph의 노드 라벨 · 속성 · 관계를 RDF 클래스 · 술어로 옮긴 온톨로지를 정의하고 Cypher 질의를 SPARQL로 재작성.
-        VPC 안의 Neptune은 Bastion 경유 접속과 IAM 서명 인증으로 연결.
-        검색은 그래프 DB에 함께 두지 않고 <strong>관계 탐색은 Neptune, 벡터 · 키워드 검색은 OpenSearch가 맡도록 역할을 분리</strong>했습니다. 임베딩 모델을 바꿔도 그래프를 건드리지 않고 색인만 다시 만들 수 있고, 검색 부하와 그래프 질의 부하를 따로 확장할 수 있기 때문입니다.</p>
-        <h4>결과</h4>
-        <p>지식그래프가 <strong>카탈로그와 같은 RDF 모델</strong>로 표현되어 변환 없이 연계할 수 있게 됐습니다.
-        서비스 로직은 유지한 채 저장소 계층 교체 중심으로 전환을 마쳤습니다.</p>
+        <h4>상황</h4>
+        <p>지식그래프는 Neo4j(Property Graph)로 구축했지만 연계 대상인 데이터 카탈로그는 <strong>RDF · DCAT 표준</strong> 기반이었습니다.
+        데이터 모델이 달라 시스템 간 연계마다 변환 계층이 필요했고, 자체 호스팅 Neo4j의 운영 부담도 있었습니다.</p>
+        <h4>해결</h4>
+        <ul class="plain">
+          <li>RDF를 네이티브로 지원하는 <strong>관리형 그래프 DB(AWS Neptune)로 마이그레이션</strong></li>
+          <li>Property Graph 스키마를 <strong>RDF 온톨로지로 재설계</strong>하고 질의 계층을 Cypher에서 SPARQL로 전환</li>
+          <li>Repository 계층 분리로 서비스 로직 변경 없이 저장소 교체</li>
+          <li>그래프 탐색(Neptune)과 벡터 · 키워드 검색(OpenSearch)을 분리해 <strong>독립적으로 재색인 · 확장 가능한 구조</strong>로 구성</li>
+          <li>표준 어휘(DCAT · PROV-O · SKOS) 재사용으로 카탈로그와 변환 없이 연계</li>
+        </ul>
       </div>
       <div>
         <table class="tbl">
@@ -195,7 +193,7 @@
           <tr><td>데이터 모델</td><td>Property Graph</td><td class="hi"><b>RDF 온톨로지</b></td></tr>
           <tr><td>질의 언어</td><td>Cypher</td><td class="hi"><b>SPARQL</b></td></tr>
           <tr><td>표준(DCAT) 연계</td><td>변환 필요</td><td class="hi"><b>같은 모델로 연계</b></td></tr>
-          <tr><td>운영</td><td>컨테이너 자체 운영</td><td class="hi"><b>관리형 서비스</b></td></tr>
+          <tr><td>운영</td><td>자체 호스팅</td><td class="hi"><b>관리형 서비스</b></td></tr>
           <tr><td>검색</td><td>그래프 DB 내장 색인</td><td class="hi"><b>검색 엔진(OpenSearch) 분리 운영</b></td></tr>
         </table>
       </div>
@@ -203,47 +201,47 @@
   </section>
 
   <section class="ts" id="ts-02">
-    <header><span class="no2">02</span><h3>구조만 보는 그래프 임베딩의 한계 → 노드 내용을 반영하는 GraphSAGE로 전환</h3><span class="tag">그래프 임베딩</span></header>
+    <header><span class="no2">02</span><h3>관계 예측 정확도 향상을 위한 그래프 임베딩 모델 선정 (Node2Vec → GraphSAGE)</h3><span class="tag">그래프 임베딩</span></header>
     <div class="cols">
       <div>
-        <h4>문제</h4>
-        <p>데이터셋 간 관계 후보를 찾으려고 지식그래프에서 문서 노드 임베딩을 만들었습니다. 처음 쓴 Node2Vec은 <strong>연결 구조만 학습</strong>해
-        관계 종류와 노드의 내용(속성명 · 값)을 구분하지 못했고, 데이터셋이 추가될 때마다 전체를 다시 학습해야 했습니다.</p>
-        <h4>접근</h4>
-        <p>노드 · 관계 종류가 여럿인 이종 그래프(heterogeneous graph)라는 점과, 데이터셋이 계속 추가되는 운영 조건을 기준으로 방식을 다시 골랐습니다.</p>
-        <h4>과정</h4>
-        <p>HashGNN으로 바꿔 관계 종류별로 다른 해시를 적용했지만, 노드 특징을 자동 생성하는 방식이라 텍스트 의미가 임베딩에 들어가지 않았습니다.
-        최종적으로 <strong>GraphSAGE</strong>를 선택해 문서 · 속성 · 값 노드에 텍스트 임베딩을 특징으로 넣고, 종류별 특징을 공통 차원으로 투영해 학습했습니다.</p>
-        <h4>결과</h4>
-        <p>구조와 의미를 함께 반영한 임베딩으로 관계 후보를 생성해 <strong>공인시험 데이터 관계 생성 정확도 Hits@10 58.3%</strong>(목표 50%)를 달성했습니다.
-        이웃 집계 방식이라 새 데이터셋은 재학습 없이 임베딩을 생성할 수 있습니다.</p>
+        <h4>상황</h4>
+        <p>데이터셋 간 관계 후보 생성(link prediction)에 그래프 임베딩을 사용했습니다. 초기 모델인 Node2Vec은 <strong>그래프 구조(topology)만 학습</strong>하고
+        노드 속성(feature)과 관계 유형을 반영하지 못했으며, transductive 방식이라 노드가 추가될 때마다 전체 재학습이 필요했습니다.</p>
+        <h4>해결</h4>
+        <ul class="plain">
+          <li>이종 그래프(heterogeneous graph)를 지원하는 HashGNN으로 교체했으나, 노드 feature에 텍스트 의미가 반영되지 않는 한계 확인</li>
+          <li>노드 feature를 입력으로 받는 <strong>inductive 모델 GraphSAGE로 최종 전환</strong>: 문서 · 속성 · 값 노드에 텍스트 임베딩을 feature로 사용</li>
+          <li>신규 노드는 재학습 없이 임베딩 생성</li>
+          <li>공인시험 데이터 관계 생성 정확도 <strong>Hits@10 58.3%</strong> 달성 (목표 50%)</li>
+        </ul>
       </div>
       <div>
         <table class="tbl">
-          <caption>그래프 임베딩 방식 비교</caption>
-          <tr><th>방식</th><th>관계 종류 구분</th><th>노드 내용 반영</th><th>신규 노드</th></tr>
-          <tr><td>Node2Vec</td><td>불가</td><td>불가</td><td>전체 재학습</td></tr>
-          <tr><td>HashGNN</td><td>가능</td><td>자동 생성 특징</td><td>재계산</td></tr>
-          <tr><td class="hi"><b>GraphSAGE</b></td><td class="hi"><b>가능</b></td><td class="hi"><b>텍스트 임베딩</b></td><td class="hi"><b>재학습 없이 생성</b></td></tr>
+          <caption>그래프 임베딩 모델 비교</caption>
+          <tr><th>모델</th><th>관계 유형 구분</th><th>노드 feature 반영</th><th>신규 노드</th></tr>
+          <tr><td>Node2Vec</td><td>불가</td><td>불가</td><td>전체 재학습 (transductive)</td></tr>
+          <tr><td>HashGNN</td><td>가능</td><td>자동 생성 feature</td><td>재계산</td></tr>
+          <tr><td class="hi"><b>GraphSAGE</b></td><td class="hi"><b>가능</b></td><td class="hi"><b>텍스트 임베딩</b></td><td class="hi"><b>재학습 없이 생성 (inductive)</b></td></tr>
         </table>
       </div>
     </div>
   </section>
 
   <section class="ts" id="ts-03">
-    <header><span class="no2">03</span><h3>수천만 쌍의 LLM 판정 비용과 신뢰성 → 후보 선별 · 근거 검증 구조</h3><span class="tag">LLM 파이프라인</span></header>
+    <header><span class="no2">03</span><h3>대규모 데이터 처리를 위한 LLM 파이프라인 비용 · 신뢰성 최적화</h3><span class="tag">LLM 파이프라인</span></header>
     <div class="cols">
       <div>
-        <h4>문제</h4>
-        <p>데이터셋 7,548건이면 비교할 쌍은 <strong>약 2,848만 개</strong>입니다. 전수를 LLM으로 판정하는 것은 비용 · 시간 모두 불가능했고,
-        판정을 LLM에만 맡기면 "함께 활용할 수 있다" 같은 근거 없는 관계가 다수 생성됐습니다.</p>
-        <h4>접근</h4>
-        <p>entity matching의 blocking처럼 <strong>값싼 신호로 후보를 먼저 좁히고</strong>, 판정 결과는 <strong>데이터에서 확인되는 근거가 있을 때만</strong> 채택하는 구조로 나눴습니다.</p>
-        <h4>과정</h4>
-        <p>규칙(공통 컬럼 · 외래키), 임베딩 top-K, 컬럼 · 값 동시출현 통계를 결합해 후보를 생성.
-        판정은 근거 유형(공유 키 · 값 중첩 · 동일 개체 · 동일 스키마)을 Structured Output으로 받고, 인용한 컬럼 · 값을 실제 데이터와 대조해 없으면 기각. 판정이 엇갈리면 다수결로 확정.</p>
-        <h4>결과</h4>
-        <p><strong>전수 대비 0.04%의 쌍만 판정해 관계 7,615건을 확보</strong>했습니다. 걸러진 쌍을 표본 판정해도 관계로 인정된 비율은 5%에 그쳐 후보 선별이 실제 관계를 거의 놓치지 않음을 확인했습니다.</p>
+        <h4>상황</h4>
+        <p>데이터셋 7,548건의 관계 생성에는 <strong>약 2,848만 쌍</strong>의 비교가 필요해 전수 LLM 판정은 비용 · 시간상 불가능했습니다.
+        LLM 단독 판정에서는 근거 없는 관계가 생성되는 할루시네이션도 발생했습니다.</p>
+        <h4>해결</h4>
+        <ul class="plain">
+          <li><strong>후보 생성(candidate generation)과 LLM 판정을 분리</strong>: 규칙 · 벡터 검색(top-K) · 동시출현 통계로 후보를 선별해 전수 대비 0.04%(11,206쌍)만 판정</li>
+          <li>Structured Output으로 판정 근거 유형을 한정 (공유 키 · 값 중첩 · 동일 개체 · 동일 스키마)</li>
+          <li>인용 근거를 실제 데이터와 대조하는 <strong>grounding 검증</strong>으로 할루시네이션 차단, 판정 불일치는 다수결(majority voting)로 확정</li>
+          <li>필터링된 쌍을 표본 판정해 후보 선별의 recall 손실이 작음을 검증 (관계 인정 5%)</li>
+          <li>관계 <strong>7,615건</strong> 확보</li>
+        </ul>
       </div>
       <div>
         <table class="tbl">
@@ -252,7 +250,6 @@
           <tr><td>전수 비교</td><td>약 28,480,000</td></tr>
           <tr><td class="hi"><b>후보 선별 후 LLM 판정</b></td><td class="hi"><b>11,206</b></td></tr>
           <tr><td>저장된 관계</td><td>7,615</td></tr>
-          <tr><td>걸러진 쌍 표본 판정</td><td>관계 인정 5%</td></tr>
         </table>
       </div>
     </div>
