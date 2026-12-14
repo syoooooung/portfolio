@@ -28,7 +28,7 @@
 </header>
 <div class="marquee"><div><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL · SQLModel · LiteLLM · <img src="../assets/icons/vllm.svg" alt="">vLLM · <img src="../assets/icons/docker.svg" alt="">Docker · <img src="../assets/icons/gitlab.svg" alt="">GitLab CI · <img src="../assets/icons/pytest.svg" alt="">pytest · ISO 14040 · 14044 · 14067 · &nbsp;</div><div aria-hidden="true"><img src="../assets/icons/fastapi.svg" alt="">FastAPI · <img src="../assets/icons/postgresql.svg" alt="">PostgreSQL · SQLModel · LiteLLM · <img src="../assets/icons/vllm.svg" alt="">vLLM · <img src="../assets/icons/docker.svg" alt="">Docker · <img src="../assets/icons/gitlab.svg" alt="">GitLab CI · <img src="../assets/icons/pytest.svg" alt="">pytest · ISO 14040 · 14044 · 14067 · &nbsp;</div></div>
 
-<nav class="toc" aria-label="목차"><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#troubleshooting"><i>!</i>트러블 슈팅</a><a href="#result"><i>R</i>결과</a><a href="#why"><i>W</i>기술 선정</a><a href="#retro"><i>+</i>회고</a></nav>
+<nav class="toc" aria-label="목차"><a href="#bg"><i>S</i>배경</a><a href="#role"><i>T</i>역할</a><a href="#design"><i>A</i>설계 · 구현</a><a href="#troubleshooting"><i>!</i>트러블 슈팅</a><a href="#result"><i>R</i>결과</a><a href="#why"><i>W</i>기술 선정</a></nav>
 <main>
   <section class="band" id="bg">
   <h2><span class="no">S</span>배경 — 전문가의 수작업에 갇힌 LCA</h2>
@@ -186,12 +186,12 @@
   <section class="band" id="result">
   <h2><span class="no">R</span>결과</h2>
   <ul class="plain">
-    <li><strong>특허 출원</strong> — 「탄소감축 시나리오 간 상호작용 자동 판정 및 표준 동등성 검증을 이용한 전과정평가 보고서 자동 저작을 위한 장치」 (10-2026-0139153, 제1발명자)</li>
-    <li>실제 제품 보고서로 검증: 추출한 배출량이 보고서에 명시된 총량과 <strong>0.03% 오차</strong>로 일치</li>
-    <li>제안한 감축 시나리오 <strong>전 건을 외부 시뮬레이터의 실제 계산으로 검증</strong>, 근거 없는 수치 0건</li>
-    <li>에이전트 구조 재설계로 보고서 생성 <strong>응답 시간 69% 단축</strong>, 수정 반영 시 <strong>입력 토큰 96% 절감</strong></li>
-    <li>긴 대화에서도 비용이 불어나지 않도록 컨텍스트 관리 방식을 개선해 <strong>입력 토큰 48% 절감</strong></li>
-    <li>온프레미스 추론 가속으로 <strong>생성 속도 2.8배</strong></li>
+    <li><strong>특허 출원 (제1발명자)</strong>: 감축 시나리오 검증과 LCA 보고서 자동 저작 기술로 출원. 「탄소감축 시나리오 간 상호작용 자동 판정 및 표준 동등성 검증을 이용한 전과정평가 보고서 자동 저작을 위한 장치」 (10-2026-0139153)</li>
+    <li><strong>분석 정확도</strong>: 실제 제품 보고서에서 추출한 탄소 배출량이 보고서에 적힌 총량과 <strong>0.03% 오차</strong>로 일치</li>
+    <li><strong>감축안 신뢰성</strong>: 제안한 감축 시나리오 <strong>전 건을 외부 시뮬레이터의 실제 계산으로 검증</strong>, 근거 없이 만들어진 수치 0건</li>
+    <li><strong>보고서 생성 시간</strong>: 에이전트 구조 재설계 전 437초 → 재설계 후 134초 (<strong>69% 단축</strong>)</li>
+    <li><strong>온프레미스 LLM의 답변 생성 속도</strong>: 추론 가속 적용 전 초당 3.7토큰 → 적용 후 초당 10.4토큰 (<strong>2.8배</strong>)</li>
+    <li><strong>보고서 수정 시 LLM 입력량</strong>: 문서 전체를 다시 생성하던 방식 21,300토큰 → 바뀐 섹션만 생성하는 방식 952토큰 (<strong>96% 절감</strong>)</li>
   </ul>
   </section>
 
@@ -203,14 +203,6 @@
     <div><b>vLLM</b><span>온프레미스 GPU에서 오픈소스 모델을 OpenAI 호환 API로 서빙 — LiteLLM 뒤에 그대로 꽂히는 조합</span></div>
     <div><b>pytest + GitLab CI</b><span>LLM 파이프라인 회귀를 실보고서 기반 E2E 테스트로 잡는 안전망</span></div>
   </div>
-  </section>
-
-  <section class="band" id="retro">
-  <h2><span class="no">+</span>회고 — 다시 한다면</h2>
-  <ul class="plain">
-    <li>PDF 파싱 실패 케이스를 그때그때 고치는 대신, <strong>실패 사례를 평가셋으로 축적해 파서 개선을 정량화</strong>했을 것</li>
-    <li>ISO 요구사항 트리의 <strong>커버리지(전체 요구사항 대비 검증 가능 항목 비율)를 지표로 관리</strong>해 검토 신뢰도를 수치로 말할 수 있게 했을 것</li>
-  </ul>
   <div class="links">
     <a href="https://syoooooung.github.io/lca-copilot-demo/">Live Demo ↗</a>
   </div>
