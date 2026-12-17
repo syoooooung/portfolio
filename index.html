@@ -38,6 +38,8 @@
   ul:hover li a{opacity:.35}
   ul li a:hover{opacity:1;transform:translateX(1.2vw)}
   li.lead{margin-bottom:5vh}
+  /* 모바일: 가장 긴 메뉴가 화면 안에 들어오게 줄이고, 줄 간격을 벌려 누르기 쉽게 */
+  @media(max-width:700px){ul{padding:0 20px}li a{font-size:7.2vw;line-height:1.3}}
 
   /* ── 호버 카드: 위치·기울기는 JS(rAF lerp), 등장 모션은 .card 클래스 ── */
   #thumb{position:fixed;left:0;top:0;width:290px;pointer-events:none;z-index:4;will-change:transform}

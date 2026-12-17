@@ -204,3 +204,16 @@ h3 .no{font:var(--mono);color:var(--accent);margin-right:10px;letter-spacing:.1e
 .ts table.tbl td b{color:var(--ink);font-weight:600}
 .ts table.tbl td.hi{color:var(--accent)}
 .ts table.tbl caption{caption-side:bottom;text-align:left;padding:10px 2px 0;font:var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+
+/* ── 모바일: 촘촘한 도식은 줄이지 않고 그림 안에서 좌우로 밀어 본다 ── */
+@media(max-width:700px){
+  .figure:has(a>img),.tsfig{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .arch{grid-template-columns:minmax(0,1fr)}   /* 1fr 은 내용만큼 늘어나 페이지가 옆으로 밀린다 */
+  .figure a>img,.arch .figure img,.ts .tsfig img{width:680px;max-width:none;max-height:none}
+  .figure:has(a>img) .figcap,.tsfig .figcap{position:sticky;left:0}
+  .figure:has(a>img)::before,.tsfig::before{content:"← 좌우로 밀어서 보기 →";display:block;position:sticky;left:0;
+    font:var(--mono);color:#666;letter-spacing:.08em;margin-bottom:6px}
+  .shot{max-width:100%!important}
+  .band{padding-top:48px;padding-bottom:56px}
+  h2{margin-top:64px}
+}
